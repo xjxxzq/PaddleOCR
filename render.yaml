@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: paddleocr-service
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: API_KEYS
+        value: ""
+      - key: BASIC_AUTH_USER
+        value: ""
+      - key: BASIC_AUTH_PASS
+        value: ""
+      - key: S3_BUCKET
+        value: ""
+      - key: AWS_ACCESS_KEY_ID
+        value: ""
+      - key: AWS_SECRET_ACCESS_KEY
+        value: ""
+      - key: AWS_REGION
+        value: ""
+      - key: S3_ENDPOINT_URL
+        value: ""
+      - key: PAGE_LIMIT
+        value: "50"
+      - key: FILE_SIZE_LIMIT_MB
+        value: "50"
